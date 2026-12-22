@@ -1,0 +1,6 @@
+{
+  "name": "Sri Lakshmi Pickles",
+  "description": "Authentic homemade Indian traditional pickles storefront with multilingual support (English, Telugu, Hindi), real-time ordering, Owner Portal, and Master Admin Portal powered by Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,235 @@
+{
+  "entities": {
+    "Category": {
+      "title": "Category",
+      "description": "Multilingual pickle category managed by Owner or Master Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "object", "description": "Localized name map with en, te, hi strings." },
+        "description": { "type": "object", "description": "Localized description map with en, te, hi strings." },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "sortOrder": { "type": "number" },
+        "isEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "description", "imageUrl", "sortOrder", "isEnabled", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Pickle product with multilingual content, sizes, prices, stock, and flags.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "object", "description": "Localized name map (en, te, hi)." },
+        "description": { "type": "object", "description": "Localized description map (en, te, hi)." },
+        "ingredients": { "type": "object", "description": "Localized ingredients map (en, te, hi)." },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "sizes": { "type": "array", "description": "Bounded array (max 10) of size/weight/price/stock variants." },
+        "isAvailable": { "type": "boolean" },
+        "isEnabled": { "type": "boolean" },
+        "isBestSeller": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "spiceLevel": { "type": "string", "enum": ["mild", "medium", "hot"] },
+        "ratingSum": { "type": "number" },
+        "ratingCount": { "type": "number" },
+        "soldCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "categoryId", "name", "description", "ingredients", "imageUrl", "sizes", "isAvailable", "isEnabled", "isBestSeller", "isFeatured", "spiceLevel", "ratingSum", "ratingCount", "soldCount", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order snapshot containing PII restricted to Owner and Master Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "maxLength": 64, "pattern": "^[A-Z0-9\\-]+$" },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "address": { "type": "string", "maxLength": 500 },
+        "city": { "type": "string", "maxLength": 100 },
+        "pinCode": { "type": "string", "maxLength": 12 },
+        "fulfillment": { "type": "string", "enum": ["delivery", "pickup"] },
+        "paymentMethod": { "type": "string", "enum": ["cod", "upi"] },
+        "paymentNote": { "type": "string", "maxLength": 200 },
+        "instructions": { "type": "string", "maxLength": 500 },
+        "items": { "type": "array", "description": "Bounded order item price snapshots (max 50)." },
+        "subtotal": { "type": "number" },
+        "deliveryCharge": { "type": "number" },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["new", "pending", "confirmed", "packed", "dispatched", "delivered", "completed", "cancelled", "rejected"] },
+        "statusReason": { "type": "string", "maxLength": 300 },
+        "stockDeducted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderNumber", "customerName", "phone", "address", "city", "pinCode", "fulfillment", "paymentMethod", "paymentNote", "instructions", "items", "subtotal", "deliveryCharge", "total", "status", "statusReason", "stockDeducted", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Product review and rating submitted by customers and moderated by staff.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 150 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "hidden"] },
+        "ownerReply": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "productName", "customerName", "rating", "comment", "status", "ownerReply", "createdAt", "updatedAt"]
+    },
+    "Feedback": {
+      "title": "Feedback",
+      "description": "General website feedback and suggestions (staff-only reads).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "rating": { "type": "number" },
+        "category": { "type": "string", "maxLength": 60 },
+        "message": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["new", "reviewed", "resolved"] },
+        "ownerReply": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "customerName", "rating", "category", "message", "status", "ownerReply", "createdAt", "updatedAt"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Contact Us enquiry containing customer PII (staff-only reads).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["new", "responded", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "phone", "email", "message", "status", "createdAt", "updatedAt"]
+    },
+    "PublicSettings": {
+      "title": "PublicSettings",
+      "description": "Publicly readable non-sensitive store configuration and maintenance mode state.",
+      "type": "object",
+      "properties": {
+        "businessName": { "type": "string", "maxLength": 120 },
+        "tagline": { "type": "object" },
+        "businessEmail": { "type": "string", "maxLength": 160 },
+        "primaryPhone": { "type": "string", "maxLength": 20 },
+        "secondaryPhone": { "type": "string", "maxLength": 20 },
+        "heroTitle": { "type": "object" },
+        "heroSubtitle": { "type": "object" },
+        "heroImageUrl": { "type": "string", "maxLength": 500 },
+        "deliveryCharge": { "type": "number" },
+        "freeDeliveryThreshold": { "type": "number" },
+        "upiId": { "type": "string", "maxLength": 120 },
+        "upiAccountName": { "type": "string", "maxLength": 120 },
+        "enableCod": { "type": "boolean" },
+        "enableUpi": { "type": "boolean" },
+        "orderingEnabled": { "type": "boolean" },
+        "maintenanceMode": { "type": "boolean" },
+        "maintenanceMessage": { "type": "object" },
+        "defaultLanguage": { "type": "string", "enum": ["en", "te", "hi"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessName", "tagline", "businessEmail", "primaryPhone", "secondaryPhone", "heroTitle", "heroSubtitle", "heroImageUrl", "deliveryCharge", "freeDeliveryThreshold", "upiId", "upiAccountName", "enableCod", "enableUpi", "orderingEnabled", "maintenanceMode", "maintenanceMessage", "defaultLanguage", "updatedAt"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "RBAC role document granting OWNER or MASTER_ADMIN Firestore permissions.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["OWNER", "MASTER_ADMIN"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "active", "createdAt", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Append-only security and business activity audit log.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "actorRole": { "type": "string", "enum": ["OWNER", "MASTER_ADMIN"] },
+        "action": { "type": "string", "maxLength": 120 },
+        "details": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "actorEmail", "actorRole", "action", "details", "createdAt"]
+    },
+    "Translations": {
+      "title": "Translations",
+      "description": "Custom multilingual UI text overrides managed by Master Admin.",
+      "type": "object",
+      "properties": {
+        "en": { "type": "object" },
+        "te": { "type": "object" },
+        "hi": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["en", "te", "hi", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "Category" },
+      "description": "Publicly browsable pickle categories; staff-only mutations."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "Product" },
+      "description": "Publicly browsable pickle catalogue; staff-only mutations."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "Order" },
+      "description": "Customer orders (public create with strict validation; staff-only reads and updates)."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "Review" },
+      "description": "Product reviews (public create as pending; public read only when approved)."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "Feedback" },
+      "description": "Website feedback submissions (public create; staff-only reads and updates)."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "Enquiry" },
+      "description": "Customer contact enquiries (public create; staff-only reads and updates)."
+    },
+    "/settings/public": {
+      "schema": { "$ref": "PublicSettings" },
+      "description": "Public storefront configuration, delivery settings, UPI config, and maintenance state."
+    },
+    "/staff/{uid}": {
+      "schema": { "$ref": "StaffMember" },
+      "description": "RBAC role registry for verified Owner and Master Admin accounts."
+    },
+    "/activityLogs/{logId}": {
+      "schema": { "$ref": "ActivityLog" },
+      "description": "Append-only security and operations audit log readable only by Master Admin."
+    },
+    "/translations/custom": {
+      "schema": { "$ref": "Translations" },
+      "description": "Custom multilingual text overrides managed by Master Admin."
+    }
+  }
+}
